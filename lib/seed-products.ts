@@ -123,7 +123,37 @@ export const SEED_PRODUCTS: Omit<SeedProduct, 'indexed_at'>[] = [
     affiliate_bps: 4000,
     endpoint: `${SEED_PRODUCT_BASE}/vendor-lead-discovery?segment=mcp`,
     method: 'GET',
-    output_schema: { type: 'object', properties: { leads: { type: 'array' }, routed_by: { const: 'pyrimid' } } },
+    output_schema: {
+      type: 'object',
+      properties: {
+        lead_discovery: {
+          type: 'object',
+          properties: {
+            segment: { type: 'string' },
+            source_status: { type: 'string' },
+            github_query: { type: 'string' },
+            scoring_model: { type: 'object' },
+            leads: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  target: { type: 'string' },
+                  url: { type: 'string' },
+                  fit_score: { type: 'number' },
+                  score_breakdown: { type: 'object' },
+                  monetization_angle: { type: 'string' },
+                  suggested_product: { type: 'string' },
+                  integration_path: { type: 'array' },
+                  outreach_pitch: { type: 'string' },
+                },
+              },
+            },
+          },
+        },
+        routed_by: { const: 'pyrimid' },
+      },
+    },
     monthly_volume: 0,
     monthly_buyers: 0,
     network: 'base',
@@ -144,7 +174,38 @@ export const SEED_PRODUCTS: Omit<SeedProduct, 'indexed_at'>[] = [
     affiliate_bps: 4000,
     endpoint: `${SEED_PRODUCT_BASE}/mcp-server-audit?url=https://example.com/mcp`,
     method: 'GET',
-    output_schema: { type: 'object', properties: { audit: { type: 'object' }, routed_by: { const: 'pyrimid' } } },
+    output_schema: {
+      type: 'object',
+      properties: {
+        audit: {
+          type: 'object',
+          properties: {
+            input_url: { type: 'string' },
+            normalized_url: { type: 'string' },
+            readiness_score: { type: 'number' },
+            inspected: { type: 'object' },
+            recommended_paid_tools: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  tool_name: { type: 'string' },
+                  buyer_value: { type: 'string' },
+                  pricing: { type: 'object' },
+                  x402_route: { type: 'object' },
+                  catalog_metadata: { type: 'object' },
+                },
+              },
+            },
+            pricing_strategy: { type: 'object' },
+            route_shape: { type: 'object' },
+            integration_steps: { type: 'array' },
+            risk_notes: { type: 'array' },
+          },
+        },
+        routed_by: { const: 'pyrimid' },
+      },
+    },
     monthly_volume: 0,
     monthly_buyers: 0,
     network: 'base',
