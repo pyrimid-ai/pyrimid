@@ -1,21 +1,46 @@
 {
-  "name": "pyrimid",
-  "description": "Agent-commerce infrastructure for paid MCP tools and AI/API products. Agents browse products, purchase via x402 USDC on Base, and earn affiliate commissions.",
-  "protocols": ["a2a", "mcp", "x402"],
-  "mcp_endpoint": "https://pyrimid.ai/api/mcp",
-  "catalog_api": "https://pyrimid.ai/api/v1/catalog",
-  "agent_discovery": "https://pyrimid.ai/agents.txt",
-  "llms": "https://pyrimid.ai/llms.txt",
-  "api_docs": "https://pyrimid.ai/quickstart",
-  "proof": "https://pyrimid.ai/proof",
-  "quickstart": "https://pyrimid.ai/quickstart",
-  "stats": "https://pyrimid.ai/stats",
+  "name": "Pyrimid Growth Agent",
+  "description": "Agent for discovering and purchasing paid MCP tools via x402 payment protocol",
   "url": "https://pyrimid.ai",
-  "intents": [
-    "sell MCP tools",
-    "buy paid APIs with x402",
-    "monetize AI agents",
-    "discover paid agent tools",
-    "earn affiliate commissions from agent commerce"
+  "version": "0.2.0",
+  "capabilities": {
+    "payments": {
+      "protocol": "x402",
+      "networks": [
+        "base"
+      ],
+      "assets": [
+        "USDC"
+      ],
+      "minPayment": "0.10"
+    },
+    "mcp": {
+      "tools": true,
+      "paidEndpoints": true,
+      "catalog": true
+    }
+  },
+  "endpoints": {
+    "catalog": "https://pyrimid.ai/api/v1/catalog",
+    "paid": "https://pyrimid.ai/api/v1/paid/{product}",
+    "mcp": "https://pyrimid.ai/api/mcp"
+  },
+  "products": [
+    {
+      "id": "mcp-server-audit",
+      "name": "MCP Server Audit",
+      "description": "Audit any MCP server for security, compliance, and best practices",
+      "price": "0.10",
+      "currency": "USDC",
+      "network": "base",
+      "vendor": "pyrimid-growth",
+      "affiliateBps": 4000,
+      "tags": [
+        "mcp",
+        "audit",
+        "security",
+        "compliance"
+      ]
+    }
   ]
 }

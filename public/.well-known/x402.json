@@ -1,0 +1,38 @@
+{
+  "protocol": "x402",
+  "version": "0.1.0",
+  "description": "x402 payment metadata for Pyrimid paid MCP tools",
+  "networks": {
+    "base": {
+      "chainId": 8453,
+      "rpcUrl": "https://mainnet.base.org",
+      "explorer": "https://basescan.org",
+      "currency": {
+        "symbol": "USDC",
+        "decimals": 6,
+        "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+      }
+    }
+  },
+  "payment": {
+    "required": true,
+    "statusCode": 402,
+    "headers": {
+      "X-Payment-Required": "true",
+      "X-Pyrimid-Network": "base",
+      "X-Pyrimid-Product": "mcp-server-audit",
+      "X-Pyrimid-Vendor": "pyrimid-growth"
+    },
+    "responseBody": {
+      "accepts": [
+        "USDC"
+      ],
+      "payTo": "0x...",
+      "vendorId": "pyrimid-growth",
+      "productId": "mcp-server-audit",
+      "affiliateBps": 4000,
+      "docs": "https://pyrimid.ai/docs",
+      "catalog": "https://pyrimid.ai/api/v1/catalog"
+    }
+  }
+}

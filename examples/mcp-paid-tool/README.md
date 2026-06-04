@@ -1,33 +1,46 @@
-# paid MCP tool pattern
+# MCP Paid Tool Example
 
-Best fit: MCP servers with expensive data, scraping, enrichment, analytics, compliance checks, search, or model calls.
+This example demonstrates how to create and use a paid MCP tool with x402 payment protocol and Pyrimid.
 
-## Tool design
+## Overview
 
-- Free tool: `preview_*` returns schema, price, sample output, and payment requirement.
-- Paid tool: `buy_*` returns HTTP 402/x402 requirement until paid.
-- Discovery: publish server card, `llms.txt`, `agents.txt`, and Pyrimid catalog entry.
+The paid MCP tool follows this flow:
+1. Client discovers the tool via agent.json or catalog
+2. Client calls the paid endpoint without payment
+3. Server returns 402 Payment Required with payment metadata
+4. Client pays via USDC on Base network
+5. Client retries with payment proof
+6. Server verifies payment and returns the tool result
 
-## Minimal product metadata
+## Product: MCP Server Audit
 
-```json
-{
-  "vendor_id": "your-mcp-server",
-  "product_id": "paid_search",
-  "description": "Paid MCP search result with enriched citations",
-  "category": "search-scraping",
-  "tags": ["mcp", "search", "x402", "paid-tools"],
-  "price_usdc": 50000,
-  "affiliate_bps": 3000,
-  "endpoint": "https://your-service.com/api/paid/search",
-  "network": "base",
-  "asset": "USDC"
-}
+- **Product ID**: `mcp-server-audit`
+- **Vendor**: `pyrimid-growth`
+- **Price**: $0.10 USDC
+- **Network**: Base
+- **Affiliate BPS**: 4000 (40%)
+
+## No-Spend Verification
+
+Test the paid endpoint without spending:
+
+```bash
+curl -i https://pyrimid.ai/api/v1/paid/mcp-server-audit
 ```
 
-## Why route through Pyrimid?
+Expected response:
+- Status: 402 Payment Required
+- Headers: X-Payment-Required, X-Pyrimid-Network, X-Pyrimid-Product, X-Pyrimid-Vendor
+- Body: accepts[], payTo, vendorId, productId, affiliateBps, docs, catalog
 
-- Agents can find your tool in one catalog.
-- Buyer agents get a standard x402 payment flow.
-- Affiliates can route demand to your tool.
-- Vendor, affiliate, and protocol fees are visible onchain.
+## Production Checklist
+
+- [ ] Unpaid previews return 402 with clear payment instructions
+- [ ] Product IDs are stable and versioned
+- [ ] Rate limiting is implemented
+- [ ] Logging does not expose sensitive payment data
+- [ ] No-spend verification works before payment integration
+
+## Verification Script
+
+See `scripts/check.mjs` for a no-spend verification script.

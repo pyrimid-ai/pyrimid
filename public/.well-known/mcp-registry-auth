@@ -1,1 +1,19 @@
-v=MCPv1; k=ecdsap384; p=A8GlaLAiWT+/caj5q3GCVCbznmZH0dwGsawNKKUb50Bq3VAcIPxwWNmmI2ldlknOHA==
+{
+  "registry": "https://registry.mcp.ai",
+  "products": [
+    {
+      "id": "mcp-server-audit",
+      "vendor": "pyrimid-growth",
+      "payment": {
+        "protocol": "x402",
+        "network": "base",
+        "asset": "USDC",
+        "price": "0.10",
+        "atomicUnits": 100000,
+        "affiliateBps": 4000
+      },
+      "endpoint": "/api/v1/paid/mcp-server-audit",
+      "tags": ["mcp", "audit", "security"]
+    }
+  ]
+}
