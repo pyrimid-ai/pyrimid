@@ -118,7 +118,7 @@ async function fetchOnchainProducts(): Promise<Product[]> {
     const data = await res.json();
     const events = data?.data?.productListedEvents || [];
     const vendors = data?.data?.vendors || [];
-    
+
     // Build vendor name lookup
     const vendorMap: Record<string, string> = {};
     for (const v of vendors) {

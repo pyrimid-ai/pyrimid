@@ -1,7 +1,7 @@
 # Pyrimid — Fluencr Fork Plan
 
-**Date:** March 13, 2026  
-**Based on:** Full code review of Fluencr contracts, protocol, server, and app repos  
+**Date:** March 13, 2026
+**Based on:** Full code review of Fluencr contracts, protocol, server, and app repos
 **Purpose:** Map every Fluencr component to its Pyrimid equivalent, identify what to keep/modify/drop/build new
 
 ---
@@ -44,7 +44,7 @@ payoutPercentages = [80, 160, 20, 80, 600]
 percentageDenominator = 1000
 
 Base member kickback:    80/1000  = 8%
-Gold member kickback:    160/1000 = 16%  
+Gold member kickback:    160/1000 = 16%
 Base referral kickback:  20/1000  = 2%
 Gold referral kickback:  80/1000  = 8%
 Merchant commission:     600/1000 = 60%
@@ -103,11 +103,11 @@ The single biggest win in forking Fluencr for Pyrimid is **eliminating the Base/
 function routePayment(address buyer, bytes16 vendorId, string productId, bytes16 affiliateId) external {
     Product memory p = catalog.getProduct(vendorId, productId);
     uint256 amount = p.price;
-    
+
     // 1. Platform fee (1%)
     uint256 fee = (amount * 100) / 10000;
     usdc.transferFrom(buyer, treasury, fee);
-    
+
     // 2. Affiliate commission
     uint256 remaining = amount - fee;
     uint256 commission = 0;
@@ -115,7 +115,7 @@ function routePayment(address buyer, bytes16 vendorId, string productId, bytes16
         commission = (remaining * p.affiliateBps) / 10000;
         usdc.transferFrom(buyer, affiliates[affiliateId].wallet, commission);
     }
-    
+
     // 3. Vendor gets rest
     usdc.transferFrom(buyer, vendors[vendorId].payoutAddress, remaining - commission);
 }
@@ -151,7 +151,7 @@ pyrimid/
 ├── contracts/
 │   ├── PyrimidMembership.sol    ← fork Base.sol
 │   ├── PyrimidRouter.sol        ← fork Affiliate.sol (major rewrite)
-│   ├── PyrimidVendor.sol        ← fork Vendor.sol  
+│   ├── PyrimidVendor.sol        ← fork Vendor.sol
 │   ├── PyrimidTreasury.sol      ← new
 │   ├── interfaces/
 │   │   └── IPyrimid.sol         ← fork IFluencr.sol
@@ -182,7 +182,7 @@ pyrimid/
 ```
 KEEP:   ERC721EnumerableUpgradeable, OwnableUpgradeable, ReentrancyGuardUpgradeable
 KEEP:   mapping(address => bool) users (prevent double registration)
-KEEP:   mapping(address => address) referrals (one-level referral tracking)  
+KEEP:   mapping(address => address) referrals (one-level referral tracking)
 KEEP:   mint() — free registration, soulbound
 KEEP:   mintReferral(address) — registration with referrer
 KEEP:   Soulbound _beforeTokenTransfer pattern

@@ -1,6 +1,6 @@
 # Pyrimid — Programmatic Agent Distribution Architecture
 
-**Date:** March 13, 2026  
+**Date:** March 13, 2026
 **Scope:** How affiliate agents actually drive sales in a machine-to-machine context. No social media, no human funnels, 100% programmatic.
 
 ---
@@ -51,7 +51,7 @@ async function resolveCapability(need: string) {
     });
     return result;
   }
-  
+
   // Fallback to other discovery (Bazaar, direct, etc.)
   return null;
 }
@@ -99,7 +99,7 @@ const server = createMcpServer({
       },
       handler: async ({ asset, budget_per_call }) => {
         const catalog = await affiliate.getCatalog();
-        const matches = catalog.products.filter(p => 
+        const matches = catalog.products.filter(p =>
           p.description.toLowerCase().includes(asset.toLowerCase()) &&
           p.priceUsdc <= budget_per_call * 1_000_000
         );
@@ -242,15 +242,15 @@ trading_brain_signal
   - Description: Get BTC perpetual futures trading signal with 5-factor confluence scoring
   - Price: $0.25 USDC on Base
   - Returns: entry, stop, TP, R:R ratio, confluence score
-  
-trading_brain_indicator_supertrend  
+
+trading_brain_indicator_supertrend
   - Description: Download Multi-TF Supertrend v2 Pine Script indicator
   - Price: $5.00 USDC on Base
   - Returns: Pine Script source + setup instructions
 
 prixe_stock_price
   - Description: Get real-time stock price data
-  - Price: $0.01 USDC on Base  
+  - Price: $0.01 USDC on Base
   - Returns: price, volume, change, market cap
 
 [... all products from all vendors as individual tools]

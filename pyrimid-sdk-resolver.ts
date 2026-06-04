@@ -1,11 +1,11 @@
 /**
  * PyrimidResolver — Embedded service discovery for agent frameworks
- * 
+ *
  * This is the highest-leverage affiliate path. When a developer embeds
  * PyrimidResolver into their agent framework/template, every agent built
  * with that framework routes purchases through Pyrimid with the developer's
  * affiliate ID. One integration → thousands of passive sales.
- * 
+ *
  * PROPRIETARY — @pyrimid/sdk
  */
 
@@ -65,17 +65,17 @@ export class PyrimidResolver {
   /**
    * Find a product matching a natural language need.
    * Called by the agent when it needs a capability it doesn't have natively.
-   * 
+   *
    * Example:
    *   const match = await resolver.findProduct("btc trading signal");
    *   if (match) await resolver.purchase(match, buyerWallet);
    */
   async findProduct(need: string): Promise<PyrimidProduct | null> {
     const catalog = await this.getCatalog();
-    
+
     // Keyword matching against description, tags, category
     const keywords = need.toLowerCase().split(/\s+/);
-    
+
     const scored = catalog
       .filter(p => p.price_usdc <= this.maxPrice)
       .map(p => {
@@ -102,7 +102,7 @@ export class PyrimidResolver {
   async findProducts(need: string, limit: number = 5): Promise<PyrimidProduct[]> {
     const catalog = await this.getCatalog();
     const keywords = need.toLowerCase().split(/\s+/);
-    
+
     return catalog
       .filter(p => p.price_usdc <= this.maxPrice)
       .map(p => {
@@ -211,7 +211,7 @@ export class PyrimidResolver {
 
     const response = await fetch(this.catalogUrl);
     if (!response.ok) throw new Error(`Catalog fetch failed: ${response.status}`);
-    
+
     const data = await response.json();
     this.cache = { products: data.products, fetchedAt: Date.now() };
     return data.products;
