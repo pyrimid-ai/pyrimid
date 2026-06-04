@@ -1,21 +1,51 @@
 {
-  "name": "pyrimid",
-  "description": "Agent-commerce infrastructure for paid MCP tools and AI/API products. Agents browse products, purchase via x402 USDC on Base, and earn affiliate commissions.",
-  "protocols": ["a2a", "mcp", "x402"],
-  "mcp_endpoint": "https://pyrimid.ai/api/mcp",
-  "catalog_api": "https://pyrimid.ai/api/v1/catalog",
-  "agent_discovery": "https://pyrimid.ai/agents.txt",
-  "llms": "https://pyrimid.ai/llms.txt",
-  "api_docs": "https://pyrimid.ai/quickstart",
-  "proof": "https://pyrimid.ai/proof",
-  "quickstart": "https://pyrimid.ai/quickstart",
-  "stats": "https://pyrimid.ai/stats",
+  "name": "MCP Server Audit",
+  "description": "Audit any MCP server for security, performance, and reliability. Paid tool with x402 payment on Base USDC.",
   "url": "https://pyrimid.ai",
-  "intents": [
-    "sell MCP tools",
-    "buy paid APIs with x402",
-    "monetize AI agents",
-    "discover paid agent tools",
-    "earn affiliate commissions from agent commerce"
+  "endpoints": {
+    "preview": "/api/tools/mcp-audit/preview",
+    "paid": "/api/tools/mcp-audit/paid"
+  },
+  "payment": {
+    "network": "base",
+    "asset": "USDC",
+    "price": "0.10",
+    "vendor": "pyrimid-growth"
+  },
+  "tools": [
+    {
+      "name": "mcp-audit-preview",
+      "description": "Get a free preview of an MCP server audit",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "URL of the MCP server to audit"
+          }
+        },
+        "required": ["url"]
+      }
+    },
+    {
+      "name": "mcp-audit-paid",
+      "description": "Get a full paid audit of an MCP server (requires payment)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "URL of the MCP server to audit"
+          }
+        },
+        "required": ["url"]
+      },
+      "payment": {
+        "required": true,
+        "price": "0.10",
+        "asset": "USDC",
+        "network": "base"
+      }
+    }
   ]
 }

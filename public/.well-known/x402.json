@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "payment": {
+    "required": true,
+    "network": "base",
+    "asset": "USDC",
+    "amount": "0.10",
+    "vendor": "pyrimid-growth",
+    "product": "mcp-server-audit"
+  },
+  "endpoints": {
+    "preview": "/api/tools/mcp-audit/preview",
+    "paid": "/api/tools/mcp-audit/paid"
+  },
+  "description": "MCP Server Audit - Full security and performance audit for any MCP server. Pay $0.10 USDC on Base per audit."
+}
