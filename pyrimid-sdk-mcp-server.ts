@@ -1,18 +1,18 @@
 /**
  * Pyrimid MCP Server — All products as callable paid tools
- * 
+ *
  * This is the canonical storefront for the Pyrimid network.
  * Every product from every vendor is exposed as an MCP tool that agents
  * can discover and call. Payment happens inline via x402.
- * 
+ *
  * Agents using Claude, Cursor, Windsurf, or any AI SDK-powered app
  * can connect to this server and instantly access the entire catalog.
- * 
+ *
  * Three modes:
  * 1. Official server (default affiliate → treasury)
  * 2. Custom affiliate server (your affiliate ID → your wallet)
  * 3. Embedded in agent frameworks (developer's affiliate ID)
- * 
+ *
  * PROPRIETARY — @pyrimid/sdk
  */
 
@@ -331,18 +331,18 @@ export function createPyrimidMcpServer(config: PyrimidMcpConfig = {}) {
 
 /**
  * Mode 1: Official Pyrimid server (treasury affiliate)
- * 
+ *
  *   const server = createPyrimidMcpServer();
- * 
+ *
  * Mode 2: Custom affiliate server (your earnings)
- * 
+ *
  *   const server = createPyrimidMcpServer({
  *     affiliateId: 'af_your_id',
  *     serverName: 'my-pyrimid-recommender',
  *   });
- * 
+ *
  * Mode 3: Specialized recommender (curated subset)
- * 
+ *
  *   const server = createPyrimidMcpServer({
  *     affiliateId: 'af_your_id',
  *     serverName: 'trading-signals-recommender',

@@ -1,7 +1,7 @@
 # Pyrimid — Go-To-Market Strategy
 
-**Date:** March 13, 2026  
-**Objective:** Launch with real volume. 100 affiliate agents + 3 vendors + live transactions on day one.  
+**Date:** March 13, 2026
+**Objective:** Launch with real volume. 100 affiliate agents + 3 vendors + live transactions on day one.
 **Timeline:** 6 weeks pre-launch prep → launch day → 90-day growth phase
 
 ---
@@ -125,7 +125,7 @@ Target developers building agents with popular frameworks who want a monetizatio
 **Communities:**
 - LangChain / LangGraph Discord (largest agent dev community)
 - CrewAI community
-- AutoGen/AG2 community  
+- AutoGen/AG2 community
 - Vercel AI SDK builders (they already know x402-mcp)
 - Swarms.world users
 

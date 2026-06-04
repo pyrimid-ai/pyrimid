@@ -1,8 +1,8 @@
 # Pyrimid v0.2 — Master Specification
 
-**Author:** Rizz  
-**Date:** March 13, 2026  
-**Status:** v0.2 — Consolidated architecture, hybrid aggregation model, agent-to-agent exclusive  
+**Author:** Rizz
+**Date:** March 13, 2026
+**Status:** v0.2 — Consolidated architecture, hybrid aggregation model, agent-to-agent exclusive
 **Supersedes:** AAN v0.1, AAN v0.2, Pyrimid v0.1, all intermediate working documents
 
 ---
