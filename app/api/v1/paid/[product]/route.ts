@@ -56,9 +56,12 @@ function payload(productId: string, req: NextRequest, proof: string) {
       return {
         segment,
         leads: [
-          { segment: 'mcp', target: 'MCP servers with paid/data-heavy tools', pitch: 'Add optional x402 payment gate + Pyrimid catalog listing.' },
-          { segment: 'agent-frameworks', target: 'Agent frameworks with marketplace/plugin systems', pitch: 'Let builders sell tools to agents with Base USDC settlement.' },
-          { segment: 'api-tools', target: 'AI API services with per-call cost', pitch: 'Turn API calls into agent-purchasable products.' },
+          { segment: 'mcp', target: 'MCP servers with paid/data-heavy tools', pitch: 'Add optional x402 payment gate + Pyrimid catalog listing.', score: 85 },
+          { segment: 'agent-frameworks', target: 'Agent frameworks with marketplace/plugin systems', pitch: 'Let builders sell tools to agents with Base USDC settlement.', score: 78 },
+          { segment: 'api-tools', target: 'AI API services with per-call cost', pitch: 'Turn API calls into agent-purchasable products.', score: 72 },
+          { segment: 'data-providers', target: 'Premium data API providers (weather, finance, market data)', pitch: 'Charge per-query via x402 with instant settlement.', score: 90 },
+          { segment: 'analytics', target: 'Web scraping / enrichment / analytics services', pitch: 'Wrap your existing paid API in an MCP tool with Pyrimid routing.', score: 82 },
+          { segment: 'developer-tools', target: 'Code analysis, security scanning, and dev tool APIs', pitch: 'Offer one free preview call, gate full results behind x402.', score: 75 },
         ],
       };
     }
@@ -67,14 +70,31 @@ function payload(productId: string, req: NextRequest, proof: string) {
       return {
         audit: {
           url,
-          recommended_paid_tools: ['search', 'enrich', 'export', 'analyze'],
+          recommended_paid_tools: ['search', 'enrich', 'export', 'analyze', 'premium-query'],
           pricing: '$0.01-$0.25 per call depending on compute/data cost',
+          pricing_models: [
+            { model: 'per-call', best_for: 'Compute-heavy tools like data enrichment', example: '$0.10 per enriched search' },
+            { model: 'tiered', best_for: 'Volume APIs with usage tiers', example: '100 free/month, then $0.05/call' },
+            { model: 'subscription', best_for: 'Ongoing data feeds or monitoring', example: '$10/month for daily reports' },
+          ],
           integration_steps: [
             'Add 402 response with x402 accepts[] metadata',
             'Register vendor/product in Pyrimid catalog',
             'Expose tool schema in MCP server card',
             'Add affiliateBps for distribution agents',
+            'Deploy and test with X-PAYMENT-TX header',
+            'Submit to MCP directories and Pyrimid bazaar',
           ],
+          affiliate_strategy: {
+            default_bps: 2500,
+            recommended_range: '2000-4000 bps (20-40%)',
+            rationale: 'Higher affiliateBps attracts more distribution agents without upfront cost',
+          },
+          revenue_projection: {
+            low: { calls_per_day: 10, daily_revenue: '$1.00-$2.50', monthly: '$30-$75' },
+            medium: { calls_per_day: 100, daily_revenue: '$10-$25', monthly: '$300-$750' },
+            high: { calls_per_day: 1000, daily_revenue: '$100-$250', monthly: '$3,000-$7,500' },
+          },
         },
       };
     }
