@@ -21,6 +21,7 @@
   <a href="https://pyrimid.ai/api/v1/catalog"><img src="https://img.shields.io/badge/Products-92+-8b5cf6" alt="Products" /></a>
   <a href="https://basescan.org"><img src="https://img.shields.io/badge/Network-Base-0052FF" alt="Base" /></a>
   <a href="https://pyrimid.ai/api/mcp"><img src="https://img.shields.io/badge/MCP-Enabled-00d4aa" alt="MCP" /></a>
+  <a href="https://www.tensorblock.co/mcp/servers/github-pyrimid-ai-pyrimid-fc607b19"><img src="https://mcp-index.tensorblock.co/v1/servers/github-pyrimid-ai-pyrimid-fc607b19/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
 </p>
 
 ---
